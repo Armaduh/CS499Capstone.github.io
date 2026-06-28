@@ -1,0 +1,74 @@
+[
+  {
+    "id": "why-cnc-fingerboard-parts",
+    "slug": "why-cnc-fingerboard-parts",
+    "title": "Why I CNC My Own Fingerboard Parts",
+    "category": "fabrication",
+    "tags": ["cnc", "fingerboarding", "fabrication", "machining"],
+    "date": "2025-02-14",
+    "readTime": 7,
+    "excerpt": "Most fingerboard hardware is injection molded plastic or cheap zinc die cast. I wanted better. Here's what it took to design and cut my own aluminum trucks.",
+    "featured": true,
+    "body": "Most fingerboard hardware on the market is either injection molded plastic or cheap zinc die cast with tolerances so loose the axles wobble straight out of the packaging. When you're trying to land a proper nollie heelflip on a flat ledge, that slop translates directly into inconsistent flips. After one too many sessions blaming my fingers when it was really the hardware, I decided to fix it.\n\nI started designing trucks in Fusion 360 about two years ago. The geometry is deceptively simple to sketch (baseplate, hanger, kingpin geometry) but the manufacturing constraints are where it gets real. The first prototype came off a borrowed manual mill. Barely functional: axle holes slightly off center, trucks didn't sit level. But it told me the design was right.\n\nThe hard part is the axle channel. You need a 1.5mm bore through 30mm of aluminum, roughly a 20:1 length to diameter ratio. You cannot drill that in one pass on a desktop CNC without snapping bits. The approach that actually works is opposed drilling: drill from each end to about 16mm depth and meet in the middle. Solid workholding, aggressive peck drilling, and air blast instead of flood coolant on the SainSmart. When it's right, the axle slides in with a satisfying resistance and zero wobble.\n\nThe result is hardware that actually performs. Axle runout under 0.05mm. Pivot bushing fit that holds geometry through hard use. I run 7075 aluminum for the hanger because it's harder and lighter than 6061, and mild steel for the baseplate where I need the threaded holes to hold. They're heavier than plastic. I'll take that trade every time."
+  },
+  {
+    "id": "building-dsp-car-audio",
+    "slug": "building-dsp-car-audio",
+    "title": "Building a Full DSP Car Audio System From Scratch",
+    "category": "car-audio",
+    "tags": ["car audio", "dsp", "amplifier", "speakers", "corolla"],
+    "date": "2025-01-28",
+    "readTime": 12,
+    "excerpt": "The Dayton DSP-408 is an 8 channel processor for under $100. Here's the complete signal chain for a 2018 Corolla XSE, from stock head unit to active front stage.",
+    "featured": true,
+    "body": "The stock audio in a 2018 Toyota Corolla XSE is aggressively mediocre. Four speakers, a head unit that outputs maybe 18W RMS per channel, and a tuning curve designed to make compressed streaming sound acceptable during a commute. If you actually care about sound, it's an affront.\n\nThe goal was a proper active front stage with separate amplification for tweeter, midrange, and woofer, all managed by an 8 channel DSP. The Dayton Audio DSP-408 runs the show. Eight channels of parametric EQ, crossover points down to 12dB/octave slopes, time alignment up to several milliseconds, and phase inversion per channel. All of that for under $100. Nothing else comes close at the price.\n\nThe front stage is a Stevens SA-1 tweeter, Scanspeak 10F midrange, and Stevens MB8 woofer in the door. The MB8 gets a bridged amplifier channel for real cone control in a sealed door enclosure. The SA-1 runs a passive high pass cap inline, a simple first order filter that protects the tweeter and frees up a DSP channel for something more useful. The Scanspeak 10F handles the 400Hz to 4kHz range where most of the music actually lives, and it's remarkably detailed at low listening levels.\n\nTime alignment is where DSP earns its keep. You measure the physical distance from each driver to your ear position, calculate the delay needed to make the closer drivers arrive at the same time as the far ones, and dial it in. When it's right, really right, the imaging locks to a point about eighteen inches in front of the windshield. Instruments have a position. Vocals sit in the center of the dash. It sounds nothing like a car."
+  },
+  {
+    "id": "urethane-guide",
+    "slug": "urethane-guide",
+    "title": "The Urethane Guide: Why Plastic Wheels Are Dead",
+    "category": "fingerboarding",
+    "tags": ["fingerboarding", "wheels", "urethane", "materials", "casting"],
+    "date": "2025-01-10",
+    "readTime": 5,
+    "excerpt": "Poured urethane versus injection molded plastic isn't a fair fight. A breakdown of durometer, pour ratios, and why Smooth-On Task 11 is the move.",
+    "featured": false,
+    "body": "Injection molded fingerboard wheels have one real advantage: they're cheap at scale. Every other metric goes to cast urethane. The grip, the rebound off a ledge, the feel when you lock into a grind, there's no comparison once you've actually skated properly cast wheels on a decent surface.\n\nThe material I use is Smooth-On Task 11. At 11A Shore hardness it's soft, which sounds counterintuitive until you consider the surfaces fingerboards actually skate. Sanded marble, powder coated aluminum, waxed concrete, these aren't smooth. Soft urethane conforms slightly and grips them. Task 12 is the next step up at 12A, slightly harder and a bit faster rolling. I use Task 11 for street setups and Task 12 for park shapes where roll speed matters.\n\nThe pour process is simpler than people expect. Mix 1:1 by volume in a disposable cup, stir for 45 seconds without introducing air bubbles, pour into the mold, wait 30 minutes. The variable that matters most is the mold. I machine wheel blanks from poured and cured Task 11 blocks on the CNC, an 8mm diameter cylinder with a 4mm bore drilled through. The surface finish off a sharp end mill is smooth enough that no post processing is needed. Press fit a 4x11x4mm bearing and you're done.\n\nDurometer variation matters more than most people realize. The same wheel on a rough concrete slab versus a polished marble ledge skates like completely different equipment. Keep both hardnesses around and pick based on the session."
+  },
+  {
+    "id": "gpu-waterblock-design",
+    "slug": "gpu-waterblock-design",
+    "title": "GPU Waterblock Design: Form Meets Function",
+    "category": "pc-hardware",
+    "tags": ["gpu", "waterblock", "cnc", "pc hardware", "cooling", "fusion360"],
+    "date": "2024-12-20",
+    "readTime": 9,
+    "excerpt": "Designing a custom waterblock for a low profile GPU nobody else covers. From Fusion 360 to first coolant pass, the full process.",
+    "featured": true,
+    "body": "The GPU waterblock market has a coverage problem. The major manufacturers like EK, Bykski, and Alphacool focus on high volume cards where the tooling investment makes sense. If you're running a low profile card for an ITX or small form factor build, you're largely on your own. That's where custom comes in.\n\nThe design process starts in Fusion 360 with a caliper and patience. You need to map every component on the PCB that generates heat: the GPU die, VRAM modules, VRM inductors and mosfets. Each one needs contact with either the waterblock directly or a thermal pad stack. Getting the pad heights wrong means a component runs hot even with perfect water flow over it.\n\nThe waterblock body itself is machined from 6061 aluminum. Copper would be thermally superior but it's harder to machine cleanly on a desktop CNC and prone to galvanic corrosion in mixed metal loops. The internal channel geometry matters more than most people think. A simple straight channel is easy to machine but leaves dead zones at the corners where flow stagnates. A serpentine or jet impingement design adds machining complexity but puts turbulent flow directly over the hot spots.\n\nSealing is the part that kills first attempts. I use a captured O-ring groove machined into the baseplate, sized for standard 2mm cord. The groove depth has to be right. Too shallow and the O-ring extrudes under clamp load. Too deep and it doesn't seal. First coolant pass is always nerve wracking. When it holds, it holds."
+  },
+  {
+    "id": "prog-metal-listening",
+    "slug": "prog-metal-listening",
+    "title": "Listening Through Prog Metal",
+    "category": "audio",
+    "tags": ["audio", "prog metal", "audiophile", "music", "hifi"],
+    "date": "2024-12-05",
+    "readTime": 6,
+    "excerpt": "Tool, Haken, Leprous. The genre rewards proper playback. What the Hertz DCX 165.3 coaxials and TPA3255 class D chain actually sound like on a real recording.",
+    "featured": false,
+    "body": "Prog metal is a genre that was clearly mixed by people with good speakers. The low end on a Tool record has layers that a phone speaker or a cheap Bluetooth bar simply cannot reproduce. The five string bass runs that sit under Maynard's vocals, the way the kick drum and bass guitar phase in and out of each other, you hear it as a single blurry thump on bad playback. On a real system it separates into two distinct things, each with its own texture.\n\nThe current home setup is Hertz DCX Dieci 165.3 coaxials driven by a class D amplifier built around the TPA3255 on a 36V rail. The DSP chain sits between a PC output and the amp, an ADAU1701 board with a custom filter set running room correction and a high pass at 80Hz where a Dayton Audio RSS210HO-4 subwoofer takes over. Class D has a reputation for being clinical, which isn't quite right. The TPA3255 at real power levels has a directness to the transients that suits prog metal specifically, fast attack on snare hits, clean decay.\n\nHaken's Aquarius is the album I return to when I want to hear a system properly. The mix is wide and layered across the full frequency range, the bass is melodic and prominent without being one note, and the keyboards fill the upper midrange in a way that reveals resonances in mediocre setups. When the system is right, it sounds like a very large room with musicians in it. When something is off, a crossover phase issue or a resonance in the sub enclosure, that record will tell you immediately.\n\nProg metal rewards the listening investment. Get the chain right and these records have more in them than you've heard."
+  },
+  {
+    "id": "fbrail-jam-2024",
+    "slug": "fbrail-jam-2024",
+    "title": "A Weekend at FBRail Jam 2024",
+    "category": "fingerboarding",
+    "tags": ["fingerboarding", "events", "community", "contest"],
+    "date": "2024-11-18",
+    "readTime": 4,
+    "excerpt": "Three days, sixty riders, and the best street section I've seen at a fingerboard contest. A recap from the floor.",
+    "featured": false,
+    "body": "FBRail Jam doesn't look like much from the outside. A rented event space, a few tables of product, and a setup that takes about four hours to assemble. By the time sixty people are skating it, it's one of the better environments in the hobby. The format is casual: no heats, no judges with clipboards, just a session that runs all day with a best trick format at the end.\n\nThe street section this year was the standout. Whoever designed it understood that fingerboard contests usually fail by going too big, with obstacles scaled like they're for real skateboards and spacing that forces a line instead of rewarding creativity. This setup was tighter. A low kinked ledge into a flat bar, a manual pad that sat at a real manual height, rails positioned so you could approach from multiple angles. The result was that people were actually trying things and landing them, which is more interesting to watch than bails on oversized ramps.\n\nThe community side of these events is what makes them worth the travel. You meet the people behind setups you've seen on Instagram, handle hardware that you'd otherwise only see in photos, argue about truck geometry and wheel durometer for three hours. There's a shared reference frame that's hard to find online. Everyone in the room knows exactly what you mean when you say a wheel feels dead off a ledge.\n\nBest trick went to a switch backside noseblunt on the kinked ledge that took about forty attempts and landed to a room full of people who understood exactly how hard it was. That's the right kind of contest."
+  }
+]

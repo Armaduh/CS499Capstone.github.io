@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment, never commit real secrets or connection strings
+.env
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+tempCodeRunnerFile.js
+
+# Local SQLite remnants (project uses MongoDB)
+*.db

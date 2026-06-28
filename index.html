@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArmadaMFG | CS 499 Capstone Self Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,0,600;9..144,0,700;9..144,1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:#F3EDE0; --cream-2:#ECE4D4; --ink:#1C1812;
+    --sage:#7A9E80; --sage-light:#C5D9C8; --terra:#B56A44; --terra-light:#E8C9B5;
+    --lavender:#8B82B0; --lavender-light:#D4D0E8; --dust:#C4B8A4; --sand:#DDD4C0; --paper:#FFFFFF;
+    --ff-display:'Fraunces',Georgia,serif; --ff-body:'Lora',Georgia,serif; --ff-mono:'DM Mono','Courier New',monospace;
+    --nav-height:60px; --max-width:1080px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--nav-height)}
+  body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;line-height:1.15;color:var(--ink)}
+  h1{font-size:clamp(2.4rem,7vw,4.2rem)} h2{font-size:clamp(1.6rem,3.4vw,2.4rem)} h3{font-size:clamp(1.15rem,2.5vw,1.5rem)}
+  p{margin-bottom:1rem} a{color:inherit;text-decoration:none}
+  .container{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+  .mono-label{font-family:var(--ff-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase}
+  .tag{font-family:var(--ff-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;padding:3px 9px;border-radius:2px;display:inline-block}
+  .tag-sage{background:var(--sage-light);color:var(--sage)} .tag-lavender{background:var(--lavender-light);color:var(--lavender)}
+  .tag-terra{background:var(--terra-light);color:var(--terra)} .tag-dust{background:var(--sand);color:#8a7d68}
+  .btn-primary,.btn-outline{display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:11px 22px;border-radius:3px;transition:all 0.2s}
+  .btn-primary{background:var(--ink);color:var(--cream);border:1px solid var(--ink)} .btn-primary:hover{opacity:0.8}
+  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--dust)} .btn-outline:hover{border-color:var(--ink);background:rgba(28,24,18,0.04)}
+  nav{position:fixed;top:0;left:0;right:0;height:var(--nav-height);background:var(--cream);border-bottom:1px solid var(--dust);display:flex;align-items:center;z-index:200}
+  nav .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .nav-brand{font-family:var(--ff-display);font-size:1.05rem;font-weight:700;letter-spacing:0.02em}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{font-family:var(--ff-mono);font-size:10px;letter-spacing:0.13em;text-transform:uppercase;opacity:0.5;transition:opacity 0.2s,color 0.2s}
+  .nav-links a:hover{opacity:1;color:var(--terra)}
+  .nav-toggle{display:none;background:none;border:none;font-size:22px;color:var(--ink);cursor:pointer}
+  .hero{padding:calc(var(--nav-height) + 76px) 0 64px}
+  .hero-eyebrow{color:var(--terra);margin-bottom:18px}
+  .hero h1{margin-bottom:8px;letter-spacing:-0.5px}
+  .hero-dim{font-family:var(--ff-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--dust);display:flex;align-items:center;gap:12px;margin:14px 0 28px}
+  .hero-dim .dl{flex:1;height:1px;background:var(--dust);max-width:200px;opacity:0.7}
+  .hero-sub{font-size:18px;line-height:1.75;max-width:600px;opacity:0.7;margin-bottom:40px}
+  .hero-sub strong{opacity:1;color:var(--ink);font-weight:600}
+  .specblock{border:1px solid var(--dust);background:var(--paper);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);max-width:600px;font-family:var(--ff-mono);font-size:11px}
+  .specblock .sc{border-right:1px solid var(--sand);border-bottom:1px solid var(--sand);padding:11px 14px}
+  .specblock .sc:nth-child(4n){border-right:none} .specblock .sc.wide{grid-column:span 2} .specblock .sc.full{grid-column:span 4;border-bottom:none}
+  .sc-label{color:var(--dust);font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .sc-value{color:var(--ink)} .sc-value.accent{color:var(--terra)}
+  section{padding:64px 0}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .section-no{font-family:var(--ff-mono);font-size:12px;color:var(--terra);letter-spacing:0.1em}
+  .section-rule{height:1px;background:var(--dust);margin:18px 0 36px;position:relative}
+  .section-rule::before{content:'';position:absolute;left:0;top:-1px;width:56px;height:3px;background:var(--terra)}
+  .lead{font-size:17px;opacity:0.7;max-width:720px}
+  .assess p{font-size:16.5px;line-height:1.8;margin-bottom:22px;max-width:760px;opacity:0.85}
+  .assess p:first-of-type{font-size:19px;opacity:1}
+  .assess p strong{color:var(--terra);font-weight:600}
+  .artifact{background:var(--paper);border:1px solid var(--dust);border-radius:8px;overflow:hidden;margin-bottom:24px;transition:border-color 0.18s}
+  .artifact:hover{border-color:var(--ink)}
+  .artifact-head{padding:26px 30px;border-bottom:1px solid var(--sand);background:var(--cream-2);display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+  .artifact-head .meta{flex:1;min-width:250px}
+  .artifact-head h3{font-size:23px;margin:8px 0 6px}
+  .artifact-head .partno{font-family:var(--ff-mono);font-size:11px;color:var(--dust);letter-spacing:0.05em}
+  .artifact-body{padding:28px 30px}
+  .artifact-body h4{font-family:var(--ff-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--terra);margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--sand)}
+  .artifact-body h4:first-child{margin-top:0}
+  .artifact-body p{font-size:15.5px;opacity:0.85;margin-bottom:14px}
+  .artifact-body ul{list-style:none;margin-bottom:14px}
+  .artifact-body li{font-size:15px;opacity:0.85;padding-left:22px;position:relative;margin-bottom:10px}
+  .artifact-body li::before{content:'—';position:absolute;left:0;color:var(--sage);font-family:var(--ff-mono)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .review{background:var(--ink);border-radius:8px;padding:38px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;color:var(--cream)}
+  .review .rt{flex:1;min-width:270px}
+  .review h3{color:var(--cream);margin-bottom:12px} .review p{opacity:0.6;font-size:15px;margin-bottom:8px} .review .ml{color:var(--sage-light);opacity:0.9}
+  .play{width:92px;height:92px;border-radius:50%;border:1px solid var(--sage);background:rgba(122,158,128,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+  .play:hover{background:rgba(122,158,128,0.28);transform:scale(1.04)} .play svg{width:32px;height:32px;fill:var(--sage-light);margin-left:4px}
+  .feature{background:var(--ink);border-radius:8px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--cream)}
+  .feature h3{color:var(--cream);margin-bottom:8px}
+  .feature p{opacity:0.55;font-size:14.5px;margin:0;max-width:440px}
+  .matrix{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border:1px solid var(--dust);border-radius:8px;overflow:hidden}
+  .matrix th,.matrix td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--sand);vertical-align:top}
+  .matrix th{font-family:var(--ff-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--terra);background:var(--cream-2)}
+  .matrix td{opacity:0.85} .matrix td.oc{font-family:var(--ff-mono);font-size:12px;color:var(--ink);white-space:nowrap;opacity:1}
+  .matrix tr:last-child td{border-bottom:none}
+  footer{padding:56px 0 40px;border-top:1px solid var(--dust);margin-top:32px}
+  .footer-block{border:1px solid var(--dust);background:var(--paper);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--ff-mono);font-size:11px}
+  .footer-block .fb{border-right:1px solid var(--sand);border-bottom:1px solid var(--sand);padding:12px 14px}
+  .footer-block .fb:nth-child(4n){border-right:none} .footer-block .fb.full{grid-column:span 4;border-bottom:none;text-align:center;opacity:0.6}
+  .footer-note{text-align:center;font-family:var(--ff-mono);font-size:11px;opacity:0.5;margin-top:22px;letter-spacing:0.1em}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:var(--nav-height);left:0;right:0;background:var(--cream);border-bottom:1px solid var(--dust);padding:8px 24px}
+    .nav-links.open a{padding:12px 0;border-bottom:1px solid var(--sand);opacity:0.8}
+    .nav-toggle{display:block}
+    .specblock,.footer-block{grid-template-columns:repeat(2,1fr)}
+    .specblock .sc:nth-child(4n){border-right:1px solid var(--sand)} .specblock .sc:nth-child(2n){border-right:none} .specblock .sc.wide{grid-column:span 2}
+    .footer-block .fb:nth-child(2n){border-right:none}
+    .review{flex-direction:column-reverse;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#top" class="nav-brand">ArmadaMFG</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">≡</button>
+    <div class="nav-links" id="navlinks">
+      <a href="#assessment">Self Assessment</a>
+      <a href="#review">Code Review</a>
+      <a href="#software">Software</a>
+      <a href="#algorithms">Algorithms</a>
+      <a href="#database">Database</a>
+      <a href="#outcomes">Outcomes</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="mono-label hero-eyebrow">Computer Science Capstone · ePortfolio</div>
+    <h1>ArmadaMFG</h1>
+    <div class="hero-dim"><span>Full Stack Platform</span><span>Rev 03</span></div>
+    <p class="hero-sub">
+      The same platform that powers the shop and the magazine, taken apart and rebuilt for the SNHU Computer
+      Science capstone across three disciplines: <strong>software design and engineering</strong>,
+      <strong>algorithms and data structures</strong>, and <strong>databases</strong>.
+    </p>
+    <div class="specblock">
+      <div class="sc wide"><span class="sc-label">Project</span><span class="sc-value">ArmadaMFG Platform</span></div>
+      <div class="sc"><span class="sc-label">Author</span><span class="sc-value">Caleb Simpson</span></div>
+      <div class="sc"><span class="sc-label">Course</span><span class="sc-value">CS 499</span></div>
+      <div class="sc wide"><span class="sc-label">Material</span><span class="sc-value">React · Node · Express · MongoDB</span></div>
+      <div class="sc"><span class="sc-label">Scale</span><span class="sc-value">1:1</span></div>
+      <div class="sc"><span class="sc-label">Rev</span><span class="sc-value accent">03</span></div>
+      <div class="sc full"><span class="sc-label">Institution</span><span class="sc-value">Southern New Hampshire University · B.S. Computer Science</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="assessment">
+  <div class="container">
+    <div class="section-head"><span class="section-no">00</span><h2>Professional Self Assessment</h2></div>
+    <div class="section-rule"></div>
+    <div class="assess reveal" id="assess-body"></div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="container">
+    <div class="section-head"><span class="section-no">01</span><h2>Code Review</h2></div>
+    <div class="section-rule"></div>
+    <p class="lead" style="margin-bottom:32px">
+      The informal code review recorded before any enhancements. It walks through the existing functionality,
+      analyzes the original code for weaknesses in structure, security, and testing, and lays out the planned
+      enhancements across all three categories. NOTE: This was recorded for an assignment during an incredibly hard time in my life, I sincerely apologize for the audio dupe as well as my evident lack of sleep. Thanks!
+    </p>
+    <div class="review reveal">
+      <div class="rt">
+        <h3>Walkthrough &amp; Enhancement Plan</h3>
+        <p>Existing functionality, code analysis, and the planned enhancements for the software, algorithms,
+        and database categories, mapped to the five course outcomes.</p>
+        <p class="ml mono-label" style="margin-top:14px">Hosted on YouTube · opens in a new tab</p>
+      </div>
+      <a class="play" href="https://youtu.be/n4w_DJ6rJxg" target="_blank" rel="noopener" aria-label="Watch the code review">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="container">
+    <div class="section-head"><span class="section-no">02</span><h2>Software Design &amp; Engineering</h2></div>
+    <div class="section-rule"></div>
+    <div class="artifact reveal">
+      <div class="artifact-head">
+        <div class="meta">
+          <span class="tag tag-terra">Enhancement One</span>
+          <h3>API Hardening &amp; Frontend Resilience</h3>
+          <div class="partno">PART NO. AMF-SE-01 · React/Vite + Node/Express</div>
+        </div>
+        <span class="tag tag-dust">Rev A · Security</span>
+      </div>
+      <div class="artifact-body">
+        <h4>Description</h4>
+        <p>ArmadaMFG is a full stack web application built from scratch during this course as a real brand
+        platform for my CNC manufacturing operation. It has a product shop, a magazine section, a Phaser.js
+        fingerboard game, and an Express REST API. This enhancement took an API with no real security posture
+        and hardened both the backend and the frontend.</p>
+        <h4>What Was Improved</h4>
+        <ul>
+          <li>JWT authentication with a login endpoint, bcrypt password hashing, and a requireAuth middleware that validates Bearer tokens before protected routes run.</li>
+          <li>Input validation middleware built with express validator, replacing fragile hand rolled sanitization with reusable validation chains that reject bad requests with structured errors.</li>
+          <li>A centralized error handler that catches anything forwarded through the Express pipeline and gates stack traces to development only, so production never leaks internal detail.</li>
+          <li>A React error boundary that catches render time crashes and shows a branded recovery screen instead of a blank white page.</li>
+          <li>Real cart state using React Context and useReducer with sessionStorage persistence, replacing a button that previously did nothing.</li>
+        </ul>
+        <h4>Skills Demonstrated</h4>
+        <p>Industry standard authentication patterns, defense in depth security thinking, middleware
+        architecture, and React state management. The timing safe credential comparison and the
+        development gated error output both reflect a security mindset applied at the design level rather than
+        bolted on afterward.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://github.com/Armaduh/ArmadaMFG.github.io" target="_blank" rel="noopener">Enhanced Code</a>
+          <a class="btn-outline" href="narratives/CS499_Milestone2_Narrative.docx">Full Narrative</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="algorithms">
+  <div class="container">
+    <div class="section-head"><span class="section-no">03</span><h2>Algorithms &amp; Data Structures</h2></div>
+    <div class="section-rule"></div>
+    <div class="artifact reveal">
+      <div class="artifact-head">
+        <div class="meta">
+          <span class="tag tag-sage">Enhancement Two</span>
+          <h3>Relevance Ranked Search</h3>
+          <div class="partno">PART NO. AMF-AL-02 · server/utils/search.js</div>
+        </div>
+        <span class="tag tag-dust">Rev B · Algorithm</span>
+      </div>
+      <div class="artifact-body">
+        <h4>Description</h4>
+        <p>The product and article search originally used a flat substring filter that treated every match as
+        equal, returning results in insertion order regardless of where the query matched. This enhancement
+        replaced it with a multi factor relevance scoring algorithm.</p>
+        <h4>What Was Improved</h4>
+        <ul>
+          <li>Weighted scoring across fields: name matches carry the most weight, then tags, then description, with a prefix bonus rewarding matches at the start of a field.</li>
+          <li>AND semantics, so every query term must match somewhere for an item to score at all, which keeps results precise instead of noisy.</li>
+          <li>Results sorted descending by relevance score so the most relevant items surface first.</li>
+          <li>Documented time complexity, linear in candidate set size given a capped token count and fixed field set, with the trade offs reasoned through explicitly.</li>
+          <li>A 27 test suite covering the tokenizer, field scorer, item scorer, and both search functions against edge cases.</li>
+        </ul>
+        <h4>Skills Demonstrated</h4>
+        <p>Information retrieval logic, deliberate algorithmic trade off analysis, formal complexity evaluation,
+        and test driven development. The AND versus OR semantics decision in particular shows engineering
+        judgment about recall versus precision for a curated catalog. The algorithm was preserved through the
+        database migration as a ranking layer on top of MongoDB rather than being discarded.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://github.com/Armaduh/ArmadaMFG.github.io" target="_blank" rel="noopener">Enhanced Code</a>
+          <a class="btn-outline" href="narratives/CS499_Milestone3_Narrative.docx">Full Narrative</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="database">
+  <div class="container">
+    <div class="section-head"><span class="section-no">04</span><h2>Databases</h2></div>
+    <div class="section-rule"></div>
+    <div class="artifact reveal">
+      <div class="artifact-head">
+        <div class="meta">
+          <span class="tag tag-lavender">Enhancement Three</span>
+          <h3>JSON to MongoDB Migration with Mongoose</h3>
+          <div class="partno">PART NO. AMF-DB-03 · server/db</div>
+        </div>
+        <span class="tag tag-dust">Rev C · Persistence</span>
+      </div>
+      <div class="artifact-body">
+        <h4>Description</h4>
+        <p>Through the previous enhancements the catalog lived in flat JSON files loaded into memory. This
+        enhancement migrated the whole thing onto MongoDB using the Mongoose ODM, the plan laid out in the code
+        review, giving the application real schema enforcement and a write path for the first time.</p>
+        <h4>What Was Improved</h4>
+        <ul>
+          <li>Mongoose schemas for Product and Article with field level validation: category enums, a price minimum, regex validated id and slug, and typed tag arrays, so malformed data is rejected at write time instead of crashing at request time.</li>
+          <li>A seed script that migrates the existing JSON content into MongoDB, preserving everything while moving to the new layer.</li>
+          <li>A featured query parameter handled at the database level, eliminating the client side filtering the home page previously did.</li>
+          <li>A minimal admin write API (POST and PATCH) protected by the JWT auth from Milestone Two, enabling stock and content updates without editing files.</li>
+          <li>Parameterized Mongoose queries throughout and a connection string read from an environment variable, with a test that fires a NoSQL injection payload at the search endpoint to prove the collection holds.</li>
+        </ul>
+        <h4>Skills Demonstrated</h4>
+        <p>Schema design and validation, ODM modeling, indexed lookups, injection safe data access, and
+        environment driven configuration. The custom Milestone Three search algorithm was deliberately kept as
+        a ranking layer over MongoDB retrieval rather than replaced by the database's built in text search, so
+        the two enhancements compose. This directly answered instructor feedback asking how the search would
+        adapt once data moved into a persistent database.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://github.com/Armaduh/ArmadaMFG.github.io" target="_blank" rel="noopener">Enhanced Code</a>
+          <a class="btn-outline" href="narratives/CS499_Milestone4_Narrative.docx">Full Narrative</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="extra">
+  <div class="container">
+    <div class="section-head"><span class="section-no">+</span><h2>Additional Work</h2></div>
+    <div class="section-rule"></div>
+    <p class="lead" style="margin-bottom:28px">Not a graded artifact, but part of the same application and a
+    demonstration of range: a custom Phaser 3 endless runner built into the platform on its own route.</p>
+    <div class="feature reveal">
+      <div>
+        <span class="tag tag-sage" style="margin-bottom:10px">Phaser 3 · Procedural</span>
+        <h3>Rail Rat / Fingerboard Arcade</h3>
+        <p>A timing and score endless runner with grind physics, randomized tricks and grind stances,
+        trick in / trick out multipliers, a difficulty ramp, and a persistent local scoreboard. All sprites
+        are generated procedurally; no external art assets.</p>
+      </div>
+      <a class="btn-outline" style="border-color:var(--sage);color:var(--sage-light)" href="https://github.com/Armaduh/ArmadaMFG.github.io" target="_blank" rel="noopener">View the Code</a>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes">
+  <div class="container">
+    <div class="section-head"><span class="section-no">05</span><h2>Course Outcome Coverage</h2></div>
+    <div class="section-rule"></div>
+    <p class="lead" style="margin-bottom:28px">Where each of the five program outcomes is demonstrated across
+    the portfolio, read like a specification table on a shop drawing.</p>
+    <table class="matrix reveal">
+      <thead><tr><th>Outcome</th><th>Demonstrated In</th></tr></thead>
+      <tbody>
+        <tr><td class="oc">CS-499-01</td><td>Collaborative environments: code commented for team handoff throughout, plus the code review recorded for a peer and manager audience.</td></tr>
+        <tr><td class="oc">CS-499-02</td><td>Professional communication: the code review video, the three milestone narratives, and this self assessment, each adapted to its audience.</td></tr>
+        <tr><td class="oc">CS-499-03</td><td>Algorithms and data structures: the relevance ranked search with documented complexity, weighting trade offs, and a 27 test suite.</td></tr>
+        <tr><td class="oc">CS-499-04</td><td>Well founded tools and techniques: industry standard auth, validation, and the MongoDB migration with Mongoose schema validation.</td></tr>
+        <tr><td class="oc">CS-499-05</td><td>Security mindset: timing safe login, gated error output, and parameterized queries proven against a live injection test.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-block">
+      <div class="fb"><span class="sc-label">Author</span><span class="sc-value">Caleb Simpson</span></div>
+      <div class="fb"><span class="sc-label">Course</span><span class="sc-value">CS 499</span></div>
+      <div class="fb"><span class="sc-label">Rev</span><span class="sc-value accent">03</span></div>
+      <div class="fb"><span class="sc-label">Sheet</span><span class="sc-value">1 of 1</span></div>
+      <div class="fb full">ArmadaMFG · Computer Science Capstone ePortfolio · Southern New Hampshire University</div>
+    </div>
+    <p class="footer-note">github.com/Armaduh/ArmadaMFG.github.io</p>
+  </div>
+</footer>
+
+<script>
+  // This is the only script on the ePortfolio page and it does three small jobs.
+  // First it renders the professional self assessment: the long form text lives
+  // in the ASSESS array so the markup stays clean, and each entry is dropped in
+  // as its own paragraph. Using textContent rather than innerHTML keeps the text
+  // safe and literal. Second, an IntersectionObserver fades sections in as they
+  // scroll into view and then stops watching each one so it only animates once.
+  // Third, the mobile nav closes itself after any link is tapped. No framework
+  // here on purpose, the portfolio page is plain HTML so it loads instantly and
+  // has nothing to build.
+  const ASSESS = ["", "I came into the Computer Science program at SNHU already running a small CNC manufacturing operation, and I leave it able to build the software side of that operation myself instead of paying someone else to do it badly. That is the short version of what this degree did for me. The longer version is that the program gave me a way to connect the two halves of how my brain already works: the precision and tolerance thinking I use at a machine, and the logic and structure thinking that software rewards. Building this ePortfolio forced me to take a project I care about, ArmadaMFG, and prove I can carry it across every discipline a real software role touches, not just the parts I was already comfortable with.", "On collaborating in a team environment, the program pushed me past the assumption that I could just build everything alone. In CS 250 I worked through the software development lifecycle from an Agile and Scrum standpoint, learning how user stories, sprints, and a backlog keep a team pointed at the same target instead of drifting. I wrote the entire codebase as if someone else ould inherit it tomorrow. Every middleware file, every database model, and every search function is commented to explain not just what the code does but why a specific decision was made, because the hardest part of joining a team is understanding the reasoning behind code you did not write. That habit is the difference between code a team can build on and code one person has to babysit forever.", "On communicating with stakeholders, the code review video I recorded for this capstone was the clearest example. I had to take work that lives at a technical level and explain it to an audience that includes both peers and a manager, walking through how the existing code worked, where it was weak, and what I planned to do about it, without burying the point under jargon. That same skill shows up across the program in the documentation and writeups I produced, where the goal was never to sound smart but to make the next person able to act on what I wrote. In my actual business this matters constantly, since I have to explain to a customer why a machined aluminum part costs what it does, and the underlying skill of translating technical reality into terms a decision maker can use is identical.", "On data structures and algorithms, CS 260 gave me the foundation, and the algorithms enhancement in this portfolio is where I proved I retained it. I replaced a flat substring search that treated every match as equal with a multi factor relevance scoring algorithm that weights matches by field, rewards prefix hits, and enforces strict matching semantics so results stay precise. More important than the code itself was the reasoning: I documented the time complexity as linear relative to the catalog size, justified the weighting choices as deliberate trade offs rather than arbitrary numbers, and backed the whole thing with a 27 test suite. That is the actual skill, not memorizing a sorting algorithm but knowing how to evaluate a solution against its trade offs and prove it works.", "On software engineering and databases, the first and third enhancements carry the weight. For software engineering I took an Express API with no real security posture and added JWT authentication, bcrypt password hashing, input validation middleware, and a centralized error handler, then wired the React frontend with an error boundary and real cart state management. For databases I migrated the whole catalog out of flat JSON files and into a MongoDB database using Mongoose, with schema validation, indexed lookups, a seed script to preserve the existing content, and an admin write API protected by the auth layer. Every query goes through Mongoose with bound values rather than strings built from user input, which closes off injection. DAD 220 gave me the SQL and database foundation and CS 340 gave me the full stack experience that made that migration possible.", "On security, CS 405 Secure Coding shaped how I approach every layer now, and it shows up throughout the portfolio rather than in one isolated place. The login system uses a timing safe comparison so an attacker cannot enumerate valid usernames by measuring response time. The error handler gates stack traces to development only so production never leaks internal details. The database layer uses parameterized Mongoose queries end to end, and I wrote a test that throws an actual injection payload at the search endpoint to prove the collection survives. Security stopped being a checklist item for me and became a way of asking, for every feature, what an adversary could do with it. That mindset is the single most valuable thing I am taking into the field.", "Taken together, the three artifacts in this portfolio are all enhancements to a single application, ArmadaMFG, which was a deliberate choice. I could have used three separate projects, but using one shows something more honest about how real software works: the security layer, the search algorithm, and the database all have to coexist in the same system and not break each other. When I migrated to MongoDB I deliberately kept my custom search algorithm as a ranking layer on top of the database rather than replacing it with the database's built in text search, because the two enhancements were both worth keeping and good architecture lets them compose. The application also includes a Phaser fingerboard game I built on its own route, which is not a graded artifact but shows the range of what I can put together. Read in order, the enhancements tell the story of one project maturing from a prototype into something close to production ready, which is exactly the arc I want an employer to see, because it is the arc my actual career is following."];
+  const ab = document.getElementById('assess-body');
+  ASSESS.forEach(function(t){ var p=document.createElement('p'); p.textContent=t; ab.appendChild(p); });
+  const io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('navlinks').classList.remove('open'); }); });
+</script>
+
+</body>
+</html>

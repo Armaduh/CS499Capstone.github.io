@@ -1,0 +1,145 @@
+[
+  {
+    "id": "fb-trucks-lowpro",
+    "name": "Low Pro Trucks",
+    "category": "fingerboarding",
+    "subcategory": "trucks",
+    "price": 18.00,
+    "description": "CNC-machined 7075 aluminum trucks. Low profile geometry for technical street skating. 32mm axle width, opposed-drilled axle channel for precision fit. Pivot bushing seat machined to 0.05mm tolerance.",
+    "tags": ["trucks", "aluminum", "cnc", "fingerboarding", "street"],
+    "inStock": true,
+    "featured": true
+  },
+  {
+    "id": "fb-wheels-57d",
+    "name": "Urethane Wheels 57D",
+    "category": "fingerboarding",
+    "subcategory": "wheels",
+    "price": 14.00,
+    "description": "Poured Smooth-On Task 11 urethane wheels, 57 durometer. 8mm diameter with press-fit 4x11x4mm bearings included. CNC-milled from cast blocks for a clean surface finish.",
+    "tags": ["wheels", "urethane", "fingerboarding", "bearings"],
+    "inStock": true,
+    "featured": true
+  },
+  {
+    "id": "fb-deck-pro32",
+    "name": "Pro Deck 32mm",
+    "category": "fingerboarding",
+    "subcategory": "decks",
+    "price": 22.00,
+    "description": "5-ply maple fingerboard deck. 32mm wide, 100mm long. Medium concave with a squared tail. Pre-drilled for standard truck mounting.",
+    "tags": ["deck", "maple", "fingerboarding"],
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "fb-park-gpark",
+    "name": "G-Park Ledge Set",
+    "category": "fingerboarding",
+    "subcategory": "parks",
+    "price": 45.00,
+    "description": "Three-piece CNC-machined aluminum ledge set. Includes a kinked ledge, flat ledge, and manual pad. All edges waxed and powder coated matte black.",
+    "tags": ["park", "ledge", "aluminum", "cnc", "fingerboarding"],
+    "inStock": true,
+    "featured": true
+  },
+  {
+    "id": "fb-rails-kit",
+    "name": "Rail Kit (2pc)",
+    "category": "fingerboarding",
+    "subcategory": "parks",
+    "price": 12.00,
+    "description": "Two round steel rails, 100mm length. Powder coated in matte black. Press-fit into standard G-Park base slots or bolt to any flat surface.",
+    "tags": ["rails", "steel", "fingerboarding", "park"],
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "fb-bearings-abec9",
+    "name": "ABEC-9 Bearing Set",
+    "category": "fingerboarding",
+    "subcategory": "tuning",
+    "price": 8.00,
+    "description": "8x ABEC-9 rated micro bearings, 4mm bore. Pre-lubed with light machine oil, spin-tested before packaging.",
+    "tags": ["bearings", "fingerboarding", "tuning"],
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "fb-wax",
+    "name": "Wax Block",
+    "category": "fingerboarding",
+    "subcategory": "tuning",
+    "price": 4.00,
+    "description": "Hard skate wax in a compact block. Works on aluminum ledges, steel rails, and concrete curbs. Long lasting.",
+    "tags": ["wax", "fingerboarding", "tuning"],
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "fb-tuning-kit",
+    "name": "Tuning Kit",
+    "category": "fingerboarding",
+    "subcategory": "tuning",
+    "price": 16.00,
+    "description": "Complete setup toolkit. Includes 2mm hex key, pivot cup install tool, bearing press rod, and a small bottle of speed cream.",
+    "tags": ["tools", "fingerboarding", "tuning"],
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "da-dsp-enclosure",
+    "name": "DSP Enclosure",
+    "category": "design",
+    "subcategory": "audio",
+    "price": 64.00,
+    "description": "Machined 6061 aluminum enclosure sized for ADAU1701-based DSP boards. Ventilated lid with threaded M3 inserts, clean XLR and RCA cutouts on the rear panel.",
+    "tags": ["dsp", "audio", "aluminum", "cnc", "enclosure"],
+    "inStock": true,
+    "featured": true
+  },
+  {
+    "id": "da-side-table",
+    "name": "Side Table",
+    "category": "design",
+    "subcategory": "furniture",
+    "price": 210.00,
+    "description": "Solid walnut top with welded and powder-coated aluminum legs. Hairpin-style with adjustable leveling feet. 18\" x 18\" surface, 22\" tall.",
+    "tags": ["furniture", "walnut", "aluminum", "table", "design"],
+    "inStock": false,
+    "featured": true
+  },
+  {
+    "id": "da-cable-box",
+    "name": "Cable Management Box",
+    "category": "design",
+    "subcategory": "furniture",
+    "price": 65.00,
+    "description": "Slotted aluminum cable management box for under-desk routing. Holds a standard power bar and adapters. Sits flush with adhesive or screw mount.",
+    "tags": ["cable", "aluminum", "desk", "design", "furniture"],
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "da-amp-rack",
+    "name": "Amp Rack Panel 2U",
+    "category": "design",
+    "subcategory": "audio",
+    "price": 85.00,
+    "description": "Custom 2U rack panel for car audio amp mounting. Pre-drilled for common amp profiles. 14-gauge powder-coated steel, with threaded inserts for clean installation.",
+    "tags": ["audio", "amp", "rack", "car audio", "design"],
+    "inStock": true,
+    "featured": false
+  },
+  {
+    "id": "da-speaker-stands",
+    "name": "Speaker Stands (pair)",
+    "category": "design",
+    "subcategory": "audio",
+    "price": 120.00,
+    "description": "Welded steel speaker stands, 28\" tall. Foam isolation pads included. Matte black powder coat, wide base plate for stability. Ships assembled.",
+    "tags": ["audio", "speakers", "stands", "design"],
+    "inStock": true,
+    "featured": false
+  }
+]
